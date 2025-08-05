@@ -1,0 +1,21 @@
+Test Case,Precondition,Step,Expected Result,Status,Bug Description
+TC01 - Valid Login,"1. User is on the login page (http://the-internet.herokuapp.com/login)
+2. Internet connection is active
+3. Browser is open and functional","1. Enter tomsmith as the username.
+2. Enter SuperSecretPassword! as the password.
+3. Click the Login button.","User is redirected to /secure page and sees the message: ""You logged into a secure area!""",PASSED,
+TC02 - Invalid Login,"1. Login page is loaded and accessible
+2. Browser is open with stable connection","1. Enter adam as the username.
+2. Enter SuperSecretPassword! as the password.
+3. Click the Login button.","Error message displayed: ""Your username is invalid!""",PASSED,
+TC03 - Invalid Password,"1. Login page is loaded and accessible
+2. Browser is open with stable connection","1. Enter tomsmith as the username.
+2. Enter SuperSecret as the password.
+3. Click the Login button.","Error message displayed: ""Your password is invalid!""",PASSED,
+TC04 - Blank Username and Password,"1. Login page is loaded and accessible
+2. Browser is open with stable connection","1. Leave both username and password fields blank.
+2. Click the Login button.","Error message displayed: ""Your username is invalid!""",PASSED,
+TC05 - Case Sensitivity in Username,"1. Login page is loaded and accessible
+2. Browser is open with stable connection","1. Enter TomSmith (capitalized) as the username.
+2. Enter SuperSecretPassword! as the password.
+3. Click the Login button.","Login fails with error: ""Your username is invalid!"" (username is case-sensitive)",PASSED,"No validation or user prompt clarifies this behavior, but the logic is functioning correctly."

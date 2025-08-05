@@ -1,0 +1,28 @@
+Exploratory Testing Observations – Secure Login Form
+-----------------------------------------------------
+
+1. Observation: Login Button Text Hidden Until Hovered
+   - Steps: 
+      1. Open the login page.
+      2. Observe the login button without hovering.
+      3. Move the mouse over the button to trigger hover state.
+   - Expected: The "Login" text on the button should be visible at all times.
+   - Actual: The button appears blank by default; the word “Login” only becomes visible when hovered.
+
+2. Observation: Logout Success Message Persists Without Dismissal
+   - Steps: 
+      1. Login using valid credentials.
+      2. Click the "Logout" button.
+      3. Observe the message displayed on the redirected login page.
+   - Expected: The logout success message (“You logged out of the secure area!”) should disappear 
+               after a short duration or upon interacting with the page.
+   - Actual: The message remains on the screen indefinitely unless the user refreshes or navigates away.
+
+3. Observation: GitHub Banner Overlaps Page Content on Smaller Screens
+   - Steps: 
+      1. Open the login page on a desktop browser.
+      2. Resize the browser to simulate a smaller device (e.g., ~360×640 or narrower).
+      3. Observe the floating GitHub “Fork me” banner in relation to the page content.
+   - Expected: The banner should reposition or hide to avoid overlapping essential content.
+   - Actual: The GitHub banner overlaps the login form and text, reducing readability and 
+             blocking interaction (e.g., error messages or the close button).
